@@ -2,39 +2,32 @@
 importScripts("https://www.gstatic.com/firebasejs/12.0.0/firebase-app-compat.js");
 importScripts("https://www.gstatic.com/firebasejs/12.0.0/firebase-messaging-compat.js");
 
-// New Firebase configuration
+// Old Firebase project configuration
 firebase.initializeApp({
-  apiKey: "AIzaSyB8DEKkWogIUKDv_dJTEeR6ZUKe2rOwlgY",
-  authDomain: "rk-fashions-18d21.firebaseapp.com",
-  projectId: "rk-fashions-18d21",
-  storageBucket: "rk-fashions-18d21.firebasestorage.app",
-  messagingSenderId: "185010961230",
-  appId: "1:185010961230:web:dceb7e1bdc88e95ab27c1f",
-  measurementId: "G-W2DW9CN6YF"
+  apiKey: "AIzaSyCO9YJ1SoZbmxWtiDhORRFqfNsDW48km6o",
+  authDomain: "rkfashions-cf673.firebaseapp.com",
+  projectId: "rkfashions-cf673",
+  storageBucket: "rkfashions-cf673.firebasestorage.app",
+  messagingSenderId: "285126427237",
+  appId: "1:285126427237:web:1eeceefbab182c81337c8c"
 });
 
 // Initialize Firebase Messaging
 const messaging = firebase.messaging();
 
-// Handle background notifications
+// Background notifications
 messaging.onBackgroundMessage((payload) => {
   console.log("Background message received:", payload);
 
-  // Firebase automatically displays notification messages
   // Prevent duplicate notifications
   if (payload.notification) return;
 
-  const notificationTitle =
-    payload.data?.title || "RK FASHIONS";
-
-  const notificationOptions = {
-    body: payload.data?.body || "You have a new update!",
-    icon: "./icon-192.png",
-    badge: "./icon-192.png"
-  };
-
   return self.registration.showNotification(
-    notificationTitle,
-    notificationOptions
+    payload.data?.title || "RK FASHIONS",
+    {
+      body: payload.data?.body || "You have a new update!",
+      icon: "./icon-192.png",
+      badge: "./icon-192.png"
+    }
   );
 });
