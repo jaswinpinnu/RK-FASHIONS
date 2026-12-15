@@ -4228,8 +4228,8 @@ async function googleRegister() {
     alert(error.message);
   }
 }
-// Paste the new project's public Web Push certificate key here to enable FCM.
-const FIREBASE_VAPID_KEY = "";
+// Public Web Push certificate key for the current Firebase project.
+const FIREBASE_VAPID_KEY = "BM-BYVwL-cwLygVrZsi7S09laBgC6CTEnjsaBt7RSRQ6MOBDWC-_C8KdgH-j2qqNc2sRGLceCT9HYNhApzNP0_w";
 async function getFCMToken() {
   if (!FIREBASE_VAPID_KEY) return;
   try {
