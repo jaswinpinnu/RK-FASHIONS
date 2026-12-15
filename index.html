@@ -495,20 +495,10 @@ body:has(
     width: 100%;
     margin: 7px 0;
 }
-#loginPage .danger-btn {
-    font-size: 12px;
-    min-height: 32px;
-    background: transparent;
-}
 #loginPage p[onclick] {
     color: var(--gold) !important;
     text-decoration: underline;
     text-underline-offset: 3px;
-}
-#loginPage button[onclick="deleteAccount()"] {
-    background: transparent !important;
-    border-color: #705147;
-    color: #e9c4bb !important;
 }
 .forgot-link {
     color: #d3ac7c;
@@ -1992,6 +1982,68 @@ and (prefers-reduced-motion: no-preference) {
         }
     }
 }
+
+/* Delete Account lives inside the existing three-dot navigation. */
+.site-header #storeNav #deleteAccountBtn {
+    color: #efa39b;
+    border-top: 1px solid #514236;
+}
+.site-header #storeNav #deleteAccountBtn:hover {
+    background: #57302b;
+    color: #f9d9d4;
+}
+@media (min-width: 851px) {
+    .site-header:has(#storeNav:not([hidden])) #mobileNavToggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        right: 4%;
+        top: 8px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        margin: 0;
+        background: transparent;
+        color: #e3bd8f;
+        border: 1px solid #695440;
+        border-radius: 8px;
+        box-shadow: none;
+    }
+    .site-header #storeNav #deleteAccountBtn {
+        display: none;
+    }
+    .site-header.mobile-nav-open #storeNav:not([hidden]) #deleteAccountBtn {
+        display: block;
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 4%;
+        width: min(240px, 92vw);
+        min-height: 44px;
+        padding: 12px 14px;
+        text-align: left;
+        background: #24201c;
+        border: 1px solid #695440;
+        border-radius: 8px;
+        box-shadow: 0 12px 28px #0008;
+        z-index: 1001;
+    }
+    .site-header.mobile-nav-open #storeNav #deleteAccountBtn:hover {
+        background: #57302b;
+    }
+}
+@media (min-width: 1051px) {
+    .site-header:has(#storeNav:not([hidden])) #mobileNavToggle {
+        right: 1%;
+        top: calc(50% - 22px);
+    }
+    .site-header #storeNav {
+        padding-right: 16px;
+    }
+    .site-header.mobile-nav-open #storeNav:not([hidden]) #deleteAccountBtn {
+        right: 1%;
+    }
+}
   </style>
 </head>
 <body>
@@ -2006,6 +2058,7 @@ and (prefers-reduced-motion: no-preference) {
     <button id="orderBtn" onclick="showOrderHistory()">Order History</button>
     <button id="profileBtn" onclick="showProfile()">My Profile</button>
     <button id="logoutBtn" onclick="logout()">Logout</button>
+    <button type="button" id="deleteAccountBtn" onclick="deleteAccount()">🗑️ Delete Account</button>
   </nav>
 </header>
 <script>
@@ -2015,9 +2068,11 @@ and (prefers-reduced-motion: no-preference) {
   const header = toggle.closest('header');
   const mobile = matchMedia('(max-width: 850px)');
   function setOpen(open) {
-    open = open && mobile.matches && !nav.hidden;
+    open = open && !nav.hidden;
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    toggle.setAttribute('aria-label', mobile.matches
+      ? (open ? 'Close navigation' : 'Open navigation')
+      : (open ? 'Close account options' : 'Open account options'));
     header.classList.toggle('mobile-nav-open', open);
   }
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
@@ -2027,6 +2082,7 @@ and (prefers-reduced-motion: no-preference) {
     if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); }
   });
   mobile.addEventListener('change', () => setOpen(false));
+  setOpen(false);
   new MutationObserver(() => { if (nav.hidden) setOpen(false); }).observe(nav, {attributes:true, attributeFilter:['hidden']});
 })();
 </script>
@@ -2055,9 +2111,6 @@ and (prefers-reduced-motion: no-preference) {
   <div id="savedAddressBox" class="address-box"></div>
   <p class="new-user">New user?</p>
   <button onclick="showRegister()">Create Account</button>
-  <button onclick="deleteAccount()" class="danger-btn">
-  🗑️ Delete Account
-</button>
 </div>
 <div id="productDetailsPage" class="container hidden">
 
