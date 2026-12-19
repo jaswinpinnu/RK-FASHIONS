@@ -282,8 +282,7 @@ a:focus-visible,
     border-color: #80534a;
 }
 .wishlist-btn,
-.invoice-btn,
-.print-invoice-btn {
+.invoice-btn {
     background: #201c18;
     color: #e7c49b;
     border-color: #695440;
@@ -2997,18 +2996,12 @@ async function showOrderHistory() {
             ${order.date || ""}
           </small>
           <br><br>
-          <!-- INVOICE BUTTONS -->
+          <!-- ORDER ACTIONS -->
           <button
             class="invoice-btn"
             onclick="downloadInvoice('${orderId}')">
             🧾 Download Invoice
           </button>
-          <button
-            class="print-invoice-btn"
-            onclick="printInvoice('${orderId}')">
-            🖨️ Print Invoice
-          </button>
-          <br
           <button
             class="danger-btn"
             onclick="cancelOrder('${orderId}')">
@@ -3348,35 +3341,6 @@ td {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
-}
-  async function printInvoice(orderId) {
-  const order =
-    await getOrderForInvoice(orderId);
-  if (!order) return;
-  const invoiceHTML =
-    createInvoiceHTML(order);
-  const invoiceWindow =
-    window.open(
-      "",
-      "_blank",
-      "width=900,height=700"
-    );
-  if (!invoiceWindow) {
-    alert(
-      "Please allow pop-ups to print the invoice."
-    );
-
-    return;
-  }
-  invoiceWindow.document.open();
-  invoiceWindow.document.write(
-    invoiceHTML
-  );
-  invoiceWindow.document.close();
-  invoiceWindow.onload = function() {
-    invoiceWindow.focus();
-    invoiceWindow.print();
-  };
 }
 async function register() {
   const email = newEmail.value.trim();
